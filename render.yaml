@@ -1,0 +1,16 @@
+# Single-service deploy: Express API + built React SPA (+ SSE).
+# Connect this repo in Render Dashboard → New → Blueprint.
+services:
+  - type: web
+    name: savor-order-management
+    runtime: node
+    plan: free
+    region: oregon
+    buildCommand: npm install && npm run build --workspace frontend && npm run build --workspace backend
+    startCommand: npm run start --workspace backend
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: CORS_ORIGIN
+        sync: false

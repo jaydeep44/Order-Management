@@ -1,0 +1,10 @@
+# Netlify (frontend only) — set env VITE_API_BASE_URL to your API origin.
+[build]
+  base = "."
+  command = "npm install && npm run build --workspace frontend"
+  publish = "frontend/dist"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200

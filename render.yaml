@@ -6,11 +6,13 @@ services:
     runtime: node
     plan: free
     region: oregon
-    buildCommand: npm install && npm run build --workspace frontend && npm run build --workspace backend
-    startCommand: npm run start --workspace backend
+    # HUSKY=0 skips git hooks; do not set NODE_ENV=production at build time
+    # or npm will omit devDependencies (typescript/vite) needed to compile.
+    buildCommand: HUSKY=0 npm install && npm run build --workspace frontend && npm run build --workspace backend
+    startCommand: NODE_ENV=production npm run start --workspace backend
     healthCheckPath: /health
     envVars:
-      - key: NODE_ENV
-        value: production
+      - key: HUSKY
+        value: "0"
       - key: CORS_ORIGIN
         sync: false

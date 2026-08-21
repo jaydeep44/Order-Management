@@ -6,13 +6,15 @@ services:
     runtime: node
     plan: free
     region: oregon
-    # HUSKY=0 skips git hooks; do not set NODE_ENV=production at build time
-    # or npm will omit devDependencies (typescript/vite) needed to compile.
-    buildCommand: HUSKY=0 npm install && npm run build --workspace frontend && npm run build --workspace backend
+    # Force full install: Render often sets NODE_ENV=production which skips
+    # frontend/backend devDependencies (typescript, vite, @types/*).
+    buildCommand: HUSKY=0 NPM_CONFIG_PRODUCTION=false npm install --include=dev && npm run build --workspace frontend && npm run build --workspace backend
     startCommand: NODE_ENV=production npm run start --workspace backend
     healthCheckPath: /health
     envVars:
       - key: HUSKY
         value: "0"
+      - key: NPM_CONFIG_PRODUCTION
+        value: "false"
       - key: CORS_ORIGIN
         sync: false

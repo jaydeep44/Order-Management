@@ -2,6 +2,11 @@
 
 Full-stack order management app: React + Vite frontend, Express REST API with SSE status updates.
 
+## Live demo
+
+- **App (Render):** https://savor-order-management.onrender.com
+- **Repository:** https://github.com/jaydeep44/Order-Management
+
 ## Live deploy (recommended)
 
 Use **one Render Web Service** so the SPA and API (including SSE) share the same origin. Config is in `render.yaml`.
@@ -14,11 +19,12 @@ After deploy, open the Render URL — no extra `VITE_API_BASE_URL` is required (
 
 Optional env on Render:
 
-| Variable       | Purpose                                      |
-| -------------- | -------------------------------------------- |
-| `CORS_ORIGIN`  | Only needed if the UI is hosted elsewhere    |
-| `NODE_ENV`     | Set to `production` (Blueprint already does) |
-| `PORT`         | Provided automatically by Render             |
+| Variable                 | Purpose                                                   |
+| ------------------------ | --------------------------------------------------------- |
+| `CORS_ORIGIN`            | Only needed if the UI is hosted elsewhere                 |
+| `HUSKY`                  | Set to `0` on Render (skip git hooks during install)      |
+| `NPM_CONFIG_PRODUCTION`  | Set to `false` so build tools (vite/typescript) install   |
+| `PORT`                   | Provided automatically by Render                          |
 
 ### Alternative: Vercel / Netlify (frontend) + Render (API)
 

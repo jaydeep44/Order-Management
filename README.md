@@ -1,120 +1,411 @@
-# Order Management (Food Delivery Assignment)
+# 🍔 Order Management – Food Delivery App
 
-Full-stack order management app: React + Vite frontend, Express REST API with SSE status updates.
+A production-ready **Full Stack Order Management System** built as part of a **Senior Full Stack Developer Assessment**.
 
-## Live deploy (recommended)
+The application allows users to browse a food menu, add items to a cart, place orders, and track order status in real-time using **Server-Sent Events (SSE)**.
 
-Use **one Render Web Service** so the SPA and API (including SSE) share the same origin. Config is in `render.yaml`.
+The project demonstrates clean architecture, RESTful APIs, real-time communication, automated testing, and modern development practices.
 
-1. Push this repo to GitHub (public).
-2. Open [Render](https://dashboard.render.com/) → **New** → **Blueprint** → select the repo.
-3. Deploy. Render builds both workspaces and starts the API, which also serves `frontend/dist`.
+---
 
-After deploy, open the Render URL — no extra `VITE_API_BASE_URL` is required (API calls use relative `/api`).
+## 🚀 Live Demo
 
-Optional env on Render:
+### 🌐 Application
 
-| Variable       | Purpose                                      |
-| -------------- | -------------------------------------------- |
-| `CORS_ORIGIN`  | Only needed if the UI is hosted elsewhere    |
-| `NODE_ENV`     | Set to `production` (Blueprint already does) |
-| `PORT`         | Provided automatically by Render             |
+https://savor-order-management.onrender.com/
 
-### Alternative: Vercel / Netlify (frontend) + Render (API)
+### 💻 GitHub Repository
 
-Because order status uses **SSE** (long-lived HTTP), the API should run on a Node host (Render / Railway / Fly), not Vercel/Netlify serverless.
+https://github.com/jaydeep44/Order-Management
 
-1. Deploy API on Render as a Web Service (`backend` build + start, or the Blueprint above without relying on static hosting).
-2. Deploy UI on [Vercel](https://vercel.com) (uses root `vercel.json`) or [Netlify](https://netlify.com) (uses `netlify.toml`).
-3. Set frontend env:
-   - `VITE_API_BASE_URL=https://<your-api>.onrender.com`
-4. Set backend env:
-   - `CORS_ORIGIN=https://<your-ui>.vercel.app` (or Netlify URL)
+---
 
-## Folder structure
+# ✨ Features
 
+## 🍽 Customer Features
+
+- Browse food menu
+- View item details (image, description, price)
+- Add/remove items from cart
+- Update item quantity
+- Checkout with delivery information
+- Place an order
+- Track order status in real-time
+- Responsive design
+- Dark / Light theme
+
+---
+
+## ⚙️ Backend Features
+
+- RESTful API
+- Real-time order tracking using Server-Sent Events (SSE)
+- Input validation using Zod
+- Error handling
+- Simulated order lifecycle
+- In-memory data persistence
+- Modular architecture
+
+---
+
+## 🧪 Quality Features
+
+- Unit Tests
+- Integration Tests
+- Test-Driven Development (TDD)
+- ESLint
+- Prettier
+- Husky
+- GitHub Actions CI
+- Environment Configuration
+
+---
+
+# 🛠 Tech Stack
+
+## Frontend
+
+- React
+- Vite
+- TypeScript
+- React Router
+- React Context API
+- Custom Hooks
+- CSS Modules
+
+## Backend
+
+- Node.js
+- Express.js
+- TypeScript
+- Zod
+- Server-Sent Events (SSE)
+
+## Testing
+
+- Vitest
+- React Testing Library
+- Jest
+- Supertest
+
+## DevOps
+
+- Render
+- GitHub Actions
+- Husky
+- ESLint
+- Prettier
+
+---
+
+# 📁 Project Structure
+
+```text
+Order-Management
+│
+├── frontend
+│   ├── src
+│   │   ├── api
+│   │   ├── components
+│   │   ├── config
+│   │   ├── hooks
+│   │   ├── pages
+│   │   ├── state
+│   │   ├── utils
+│   │   └── __tests__
+│   │
+│   └── public
+│
+├── backend
+│   ├── src
+│   │   ├── routes
+│   │   ├── realtime
+│   │   ├── scheduler
+│   │   ├── store
+│   │   ├── validation
+│   │   └── __tests__
+│
+├── .github
+│   └── workflows
+│
+├── render.yaml
+├── vercel.json
+├── netlify.toml
+└── README.md
 ```
-frontend/                # React + Vite UI
-  src/
-    api/                # HTTP abstraction + domain API client
-    components/         # UI components (skeletons, toasts, error boundary, etc.)
-    config/             # Environment configuration
-    hooks/              # Custom hooks (menu, order stream, theme)
-    pages/              # Menu, Checkout, Order Status
-    state/              # Cart + toast providers
-    __tests__/          # Vitest + RTL tests
-backend/                 # Node + Express REST API + SSE
-  src/
-    routes/             # Menu + orders endpoints
-    store/              # In-memory persistence
-    realtime/           # SSE streaming
-    scheduler/          # Simulated status progression
-    validation/         # Zod schemas
-    __tests__/          # Jest + Supertest tests
-.github/workflows/      # CI pipeline
-render.yaml             # Render Blueprint (full app)
-vercel.json             # Vercel frontend deploy
-netlify.toml            # Netlify frontend deploy
+
+---
+
+# 🏗 Application Flow
+
+```text
+Browse Menu
+      │
+      ▼
+Add Items to Cart
+      │
+      ▼
+Checkout
+      │
+      ▼
+Enter Delivery Details
+      │
+      ▼
+Place Order
+      │
+      ▼
+Express REST API
+      │
+      ▼
+Create Order
+      │
+      ▼
+SSE Connection
+      │
+      ▼
+Order Received
+      │
+      ▼
+Preparing
+      │
+      ▼
+Out For Delivery
+      │
+      ▼
+Delivered
 ```
 
-## Bonus features included
+---
 
-- Loading skeletons
-- Toast notifications
-- Dark mode toggle
-- Responsive mobile layout
-- Error boundary
-- Environment configuration (`.env` / `.env.example`)
-- API abstraction layer (`api/http.ts` + `api/client.ts`)
-- Optimistic UI updates (cart + checkout feedback)
-- Custom hooks (`useMenu`, `useOrder`, `useTheme`, `useToast`)
-- ESLint + Prettier + Husky (pre-commit via lint-staged)
-- GitHub Actions CI (lint, format check, tests, builds on push/PR)
+# 📡 REST API
 
-## Run locally
+| Method | Endpoint | Description |
+|---------|----------|-------------|
+| GET | `/api/menu` | Retrieve all menu items |
+| POST | `/api/orders` | Create a new order |
+| GET | `/api/orders/:id` | Get order details |
+| GET | `/api/orders/:id/status/stream` | Subscribe to order status updates (SSE) |
+| POST | `/api/orders/:id/status` | Update order status |
 
-1. Install from repo root:
-   - `npm install`
-2. Backend:
-   - `cd backend && npm run dev`
-   - `http://localhost:4000`
-3. Frontend:
-   - `cd frontend && npm run dev`
-   - `http://localhost:5173`
+---
 
-Copy `.env.example` files if needed. Frontend proxies `/api` to the backend in development.
+# 🧪 Testing
 
-## Scripts
+This project follows **Test-Driven Development (TDD)** principles.
+
+## Backend Tests
+
+- Menu API
+- Create Order API
+- Order Validation
+- Get Order API
+- Update Order Status
+- SSE Endpoint
+
+## Frontend Tests
+
+- Menu Rendering
+- Cart Functionality
+- Quantity Updates
+- Checkout Validation
+- Order Placement
+- Order Status Updates
+
+---
+
+# 🎁 Bonus Features
+
+- ✅ Loading Skeletons
+- ✅ Toast Notifications
+- ✅ Error Boundary
+- ✅ Optimistic UI Updates
+- ✅ Responsive Layout
+- ✅ Dark / Light Theme
+- ✅ API Abstraction Layer
+- ✅ Environment Configuration
+- ✅ Custom Hooks
+- ✅ ESLint
+- ✅ Prettier
+- ✅ Husky
+- ✅ GitHub Actions CI
+
+---
+
+# ⚙️ Running Locally
+
+## 1. Clone Repository
 
 ```bash
-npm test                 # backend + frontend tests
-npm run lint             # ESLint
-npm run format           # Prettier write
-npm run format:check     # Prettier check
-npm run build            # frontend + backend production builds
-npm start                # serve API (+ SPA if frontend/dist exists)
+git clone https://github.com/jaydeep44/Order-Management.git
+
+cd Order-Management
 ```
 
-## REST API
+---
 
-- `GET /api/menu`
-- `POST /api/orders`
-- `GET /api/orders/:id`
-- `GET /api/orders/:id/status/stream` (SSE)
-- `POST /api/orders/:id/status`
-
-## Publish to GitHub
+## 2. Install Dependencies
 
 ```bash
-git init -b main   # if needed
-git add .
-git commit -m "Initial commit: order management app"
-gh repo create savor-order-management --public --source=. --remote=origin --push
+npm install
 ```
 
-Or create an empty public repo on github.com and:
+---
+
+## 3. Start Backend
 
 ```bash
-git remote add origin https://github.com/<you>/<repo>.git
-git push -u origin main
+cd backend
+
+npm run dev
 ```
+
+Backend runs on:
+
+```
+http://localhost:4000
+```
+
+---
+
+## 4. Start Frontend
+
+```bash
+cd frontend
+
+npm run dev
+```
+
+Frontend runs on:
+
+```
+http://localhost:5173
+```
+
+---
+
+# 📜 Available Scripts
+
+```bash
+# Run all tests
+npm test
+
+# Lint
+npm run lint
+
+# Format code
+npm run format
+
+# Check formatting
+npm run format:check
+
+# Build application
+npm run build
+
+# Start production server
+npm start
+```
+
+---
+
+# 🌍 Deployment
+
+The application is configured to run as a **single Render Web Service**, allowing both the frontend and backend to share the same origin.
+
+### Deploy using Render Blueprint
+
+1. Push the repository to GitHub.
+2. Open **Render Dashboard**.
+3. Select **New → Blueprint**.
+4. Choose this repository.
+5. Deploy.
+
+The frontend and backend will be served from the same domain.
+
+### Live Application
+
+https://savor-order-management.onrender.com/
+
+---
+
+## Alternative Deployment
+
+### Frontend
+
+- Vercel
+- Netlify
+
+### Backend
+
+- Render
+
+If deploying separately, configure:
+
+### Frontend
+
+```env
+VITE_API_BASE_URL=https://your-api.onrender.com
+```
+
+### Backend
+
+```env
+CORS_ORIGIN=https://your-frontend.vercel.app
+```
+
+---
+
+# 🤖 AI Usage
+
+AI tools (Cursor & ChatGPT) were used during development to improve productivity.
+
+They assisted with:
+
+- Project planning
+- Architecture discussions
+- Code scaffolding
+- Test generation
+- Debugging
+- Documentation
+- Refactoring suggestions
+
+All AI-generated code was manually reviewed, modified, tested, and validated before being committed.
+
+---
+
+# 📷 Screenshots
+
+You can add screenshots here after deployment.
+
+```
+Menu Page
+
+Checkout Page
+
+Order Tracking Page
+```
+
+---
+
+# 🚀 Future Improvements
+
+- Authentication
+- Admin Dashboard
+- Database Integration (PostgreSQL / MongoDB)
+- Payment Gateway
+- Order History
+- Notifications
+- Docker Support
+
+---
+
+# 📄 License
+
+This project was developed as part of a **Senior Full Stack Developer Technical Assessment** and is intended for demonstration and evaluation purposes.
+
+---
+
+## 👨‍💻 Author
+
+**Jaydeep Chouhan**
+
+GitHub: https://github.com/jaydeep44
